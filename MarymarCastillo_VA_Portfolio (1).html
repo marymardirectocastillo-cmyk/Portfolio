@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marymar D. Castillo — Virtual Assistant</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F5E6C0;
+    --cream: #FAF8F3;
+    --ink: #1A1714;
+    --ink-mid: #4A4540;
+    --ink-light: #8A8480;
+    --border: rgba(201,168,76,0.25);
+    --border-strong: rgba(201,168,76,0.5);
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  body {
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(250,248,243,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+  .nav-logo { font-family: var(--serif); font-size: 17px; color: var(--gold); letter-spacing: 0.02em; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; font-size: 13px; font-weight: 500; color: var(--ink-mid); letter-spacing: 0.04em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 5rem 2rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 40%, rgba(201,168,76,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.5;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.3em;
+    color: var(--ink);
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-subtitle {
+    font-size: 16px;
+    color: var(--ink-mid);
+    max-width: 560px;
+    margin: 1.5rem auto 2.5rem;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 2.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 13px;
+    color: var(--ink-light);
+    margin-bottom: 2.5rem;
+  }
+  .hero-meta span { display: flex; align-items: center; gap: 6px; }
+  .hero-cta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: #fff;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 2px;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--ink-mid);
+    border: 1px solid var(--border-strong);
+    padding: 12px 28px;
+    border-radius: 2px;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-outline:hover { background: var(--gold-light); color: var(--ink); }
+
+  /* SCROLL INDICATOR */
+  .scroll-hint {
+    margin-top: 4rem;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollDown 2s ease-in-out infinite;
+  }
+  @keyframes scrollDown {
+    0% { opacity: 0; transform: scaleY(0); transform-origin: top; }
+    50% { opacity: 1; transform: scaleY(1); }
+    100% { opacity: 0; transform: scaleY(1) translateY(10px); }
+  }
+
+  /* SECTION SHARED */
+  section { padding: 6rem 2rem; }
+  .section-inner { max-width: 900px; margin: 0 auto; }
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 60px;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 3rem;
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--ink);
+    padding: 3rem 2rem;
+  }
+  .stats-grid {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 2rem;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 3rem;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .stat-label { font-size: 12px; color: rgba(255,255,255,0.55); letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .about-text p { color: var(--ink-mid); margin-bottom: 1.2rem; font-weight: 300; line-height: 1.9; }
+  .about-lang {
+    margin-top: 2rem;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .lang-badge {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    padding: 5px 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: 1px;
+    color: var(--ink-mid);
+    text-transform: uppercase;
+  }
+  .about-tools h4 {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 400;
+    margin-bottom: 1.2rem;
+    color: var(--ink);
+  }
+  .tool-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tool-chip {
+    font-size: 12px;
+    padding: 5px 11px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid var(--border);
+    border-radius: 1px;
+    color: var(--ink-mid);
+    font-weight: 400;
+  }
+
+  /* SKILLS */
+  .skills-section { background: #F3F1EC; }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5px;
+    background: var(--border-strong);
+    border: 1.5px solid var(--border-strong);
+  }
+  .skill-card {
+    background: var(--cream);
+    padding: 1.8rem 1.5rem;
+    transition: background 0.2s;
+  }
+  .skill-card:hover { background: var(--gold-light); }
+  .skill-icon { font-size: 24px; margin-bottom: 0.8rem; line-height: 1; }
+  .skill-name { font-weight: 500; font-size: 14px; margin-bottom: 0.4rem; color: var(--ink); }
+  .skill-desc { font-size: 12px; color: var(--ink-light); line-height: 1.6; }
+
+  /* EXPERIENCE */
+  .experience-list { display: flex; flex-direction: column; gap: 0; }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 2.5rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .exp-item:first-child { border-top: 1px solid var(--border); }
+  .exp-date { font-size: 12px; color: var(--ink-light); font-weight: 400; padding-top: 4px; line-height: 1.7; }
+  .exp-date strong { display: block; font-family: var(--serif); font-size: 1rem; font-weight: 400; color: var(--gold); margin-bottom: 2px; }
+  .exp-content h3 { font-family: var(--serif); font-size: 1.25rem; font-weight: 400; margin-bottom: 2px; }
+  .exp-company { font-size: 13px; color: var(--ink-light); margin-bottom: 1rem; font-weight: 300; }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .exp-bullets li {
+    font-size: 14px;
+    color: var(--ink-mid);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.7;
+  }
+  .exp-bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 11px;
+    width: 5px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  /* EDUCATION */
+  .edu-section { background: var(--ink); color: #fff; }
+  .edu-section .section-label { color: var(--gold); }
+  .edu-section .section-title { color: #fff; }
+  .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2px; }
+  .edu-card {
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 2rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .edu-card:hover { border-color: var(--gold); background: rgba(201,168,76,0.05); }
+  .edu-degree { font-family: var(--serif); font-size: 1rem; font-weight: 400; margin-bottom: 0.5rem; color: #fff; line-height: 1.4; }
+  .edu-major { font-size: 13px; color: var(--gold); margin-bottom: 0.4rem; font-weight: 400; }
+  .edu-school { font-size: 12px; color: rgba(255,255,255,0.45); }
+  .edu-year { font-size: 11px; color: rgba(255,255,255,0.3); margin-top: 1.2rem; letter-spacing: 0.1em; }
+
+  /* CONTACT */
+  .contact-section { text-align: center; }
+  .contact-inner { max-width: 600px; margin: 0 auto; }
+  .contact-inner .section-label { justify-content: center; }
+  .contact-inner .section-label::after { display: none; }
+  .contact-desc { color: var(--ink-mid); font-weight: 300; margin-bottom: 3rem; line-height: 1.9; }
+  .contact-details {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+  .contact-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .contact-item-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-light); }
+  .contact-item-val { font-size: 14px; color: var(--ink); font-weight: 400; }
+  .divider {
+    width: 80px;
+    height: 1px;
+    background: var(--border-strong);
+    margin: 5rem auto 0;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 2rem;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+  }
+  footer span { color: var(--gold); }
+
+  /* FADE IN */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 640px) {
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">MDC</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="btn-primary" href="mailto:marymardirectocastillo@gmail.com" style="padding:8px 18px;font-size:12px;">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-eyebrow">Virtual Assistant</div>
+  <h1>Marymar <em>Castillo</em></h1>
+  <p class="hero-subtitle">13+ years of precision-driven administrative, finance, and client relations experience — now fully remote and ready to elevate your business.</p>
+  <div class="hero-meta">
+    <span>📍 Rosario, La Union, Philippines</span>
+    <span>💼 Government · Logistics · Financial Services</span>
+    <span>🌐 Open to Remote Work</span>
+  </div>
+  <div class="hero-cta">
+    <a class="btn-primary" href="mailto:marymardirectocastillo@gmail.com">Get in touch</a>
+    <a class="btn-outline" href="#experience">View my work</a>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-grid">
+    <div class="fade-up">
+      <div class="stat-num">13+</div>
+      <div class="stat-label">Years of Experience</div>
+    </div>
+    <div class="fade-up">
+      <div class="stat-num">4</div>
+      <div class="stat-label">Industries Served</div>
+    </div>
+    <div class="fade-up">
+      <div class="stat-num">3</div>
+      <div class="stat-label">College Degrees</div>
+    </div>
+    <div class="fade-up">
+      <div class="stat-num">15+</div>
+      <div class="stat-label">Tools & Platforms</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label">About me</div>
+    <div class="section-title">Reliable. Proactive. Detail-obsessed.</div>
+    <div class="about-grid">
+      <div class="about-text fade-up">
+        <p>I'm a results-driven Virtual Assistant with deep roots in administrative operations, finance, and client relations. My career spans government institutions, logistics corporations, and financial services — giving me a well-rounded perspective on how efficient offices actually work.</p>
+        <p>Whether it's managing executive calendars, reconciling accounts, preparing procurement documents, or handling high-volume transactions with zero errors — I bring meticulous attention to detail and a commitment to getting things done right the first time.</p>
+        <p>Now transitioning fully to remote work, I'm ready to be the dependable backbone your business needs.</p>
+        <div class="about-lang">
+          <div class="lang-badge">English — Professional</div>
+          <div class="lang-badge">Filipino — Native</div>
+        </div>
+      </div>
+      <div class="about-tools fade-up">
+        <h4>Tools I work with</h4>
+        <div class="tool-list">
+          <span class="tool-chip">Microsoft 365</span>
+          <span class="tool-chip">Google Workspace</span>
+          <span class="tool-chip">QuickBooks</span>
+          <span class="tool-chip">Trello</span>
+          <span class="tool-chip">Asana</span>
+          <span class="tool-chip">Slack</span>
+          <span class="tool-chip">Zoom</span>
+          <span class="tool-chip">Teams</span>
+          <span class="tool-chip">Google Drive</span>
+          <span class="tool-chip">Dropbox</span>
+          <span class="tool-chip">Gmail</span>
+          <span class="tool-chip">PDF Editing</span>
+          <span class="tool-chip">CRM (Basic)</span>
+          <span class="tool-chip">POS Systems</span>
+          <span class="tool-chip">Remittance Systems</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="skills-section">
+  <div class="section-inner">
+    <div class="section-label">Core competencies</div>
+    <div class="section-title">What I bring to the table</div>
+    <div class="skills-grid fade-up">
+      <div class="skill-card">
+        <div class="skill-icon">🗓</div>
+        <div class="skill-name">Calendar & Schedule Management</div>
+        <div class="skill-desc">Coordinating meetings, appointments, and multi-department schedules with precision.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📧</div>
+        <div class="skill-name">Email & Inbox Management</div>
+        <div class="skill-desc">Keeping inboxes organized, prioritized, and professionally responded to.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">💰</div>
+        <div class="skill-name">Invoicing & Collections</div>
+        <div class="skill-desc">Processing billing, following up on overdue accounts, monitoring outstanding balances.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📊</div>
+        <div class="skill-name">Financial Recordkeeping</div>
+        <div class="skill-desc">Ledgers, bank reconciliations, liquidation reports, and expense tracking.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🗂</div>
+        <div class="skill-name">Document Preparation</div>
+        <div class="skill-desc">Memos, purchase orders, RFQs, reports, and government procurement documents.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🗃</div>
+        <div class="skill-name">File & Database Management</div>
+        <div class="skill-desc">Organized digital and physical filing systems for fast, accurate record retrieval.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🤝</div>
+        <div class="skill-name">Client Relations</div>
+        <div class="skill-desc">Professional customer service across high-volume, inquiry-heavy environments.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">👥</div>
+        <div class="skill-name">HR & Payroll Support</div>
+        <div class="skill-desc">Attendance, leave management, timekeeping, and onboarding documentation.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">✅</div>
+        <div class="skill-name">Task & Project Coordination</div>
+        <div class="skill-desc">Managing workflows via Trello and Asana; keeping teams aligned and on track.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-label">Work history</div>
+    <div class="section-title">A career built on trust & precision</div>
+    <div class="experience-list">
+
+      <div class="exp-item fade-up">
+        <div class="exp-date">
+          <strong>2023 – 2026</strong>
+          Administrative Officer II<br>Full-time
+        </div>
+        <div class="exp-content">
+          <h3>Department of Education</h3>
+          <div class="exp-company">Philippine Government · Rosario, La Union</div>
+          <ul class="exp-bullets">
+            <li>Managed end-to-end administrative operations ensuring full compliance with DepEd policies and auditing regulations.</li>
+            <li>Prepared Purchase Requests, RFQs, Abstracts of Canvass, and Purchase Orders under government procurement rules.</li>
+            <li>Coordinated schedules, multi-department meetings, training programmes, and staff activities.</li>
+            <li>Handled liquidation of cash advances with complete documentation in compliance with accounting and audit standards.</li>
+            <li>Supported HR functions: attendance monitoring, leave management, timekeeping, payroll data consolidation, and onboarding.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item fade-up">
+        <div class="exp-date">
+          <strong>2022 – 2023</strong>
+          Finance Associate<br>Full-time
+        </div>
+        <div class="exp-content">
+          <h3>AQN Daras Parcel Plus / J&T Express</h3>
+          <div class="exp-company">Logistics · La Union</div>
+          <ul class="exp-bullets">
+            <li>Recorded daily financial transactions and maintained accurate, up-to-date ledgers.</li>
+            <li>Processed billing, invoicing, and collections; followed up on overdue accounts.</li>
+            <li>Performed daily and monthly bank reconciliations, investigating and resolving discrepancies.</li>
+            <li>Monitored branch operational expenses against budget targets and flagged variances for management.</li>
+            <li>Organised financial documents for internal and external audits.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item fade-up">
+        <div class="exp-date">
+          <strong>2016 – 2021</strong>
+          Business Client Relation Associate II<br>Full-time
+        </div>
+        <div class="exp-content">
+          <h3>PJ Lhuillier Group of Companies</h3>
+          <div class="exp-company">Financial Services · La Union</div>
+          <ul class="exp-bullets">
+            <li>Processed high-volume daily financial transactions — remittances, bills payment, pawnshop, and money transfers — with zero tolerance for error.</li>
+            <li>Balanced cash drawer at end of each shift; prepared and submitted daily cash and transaction reports.</li>
+            <li>Delivered professional customer service for inquiries, complaints, and service concerns.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item fade-up">
+        <div class="exp-date">
+          <strong>2012 – 2016</strong>
+          Registrar Office Clerk<br>Full-time
+        </div>
+        <div class="exp-content">
+          <h3>Polytechnic College of La Union</h3>
+          <div class="exp-company">Higher Education · La Union</div>
+          <ul class="exp-bullets">
+            <li>Maintained and updated confidential student academic records with accuracy.</li>
+            <li>Processed enrolment, registration, transcript requests, and document verification.</li>
+            <li>Organised filing systems for student records and official university documents.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="edu-section">
+  <div class="section-inner">
+    <div class="section-label">Education</div>
+    <div class="section-title" style="color:#fff;">Academic background</div>
+    <div class="edu-grid fade-up">
+      <div class="edu-card">
+        <div class="edu-degree">Master of Arts</div>
+        <div class="edu-major">Educational Management</div>
+        <div class="edu-school">Polytechnic College of La Union</div>
+        <div class="edu-year">2016</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-degree">B.S. Commerce</div>
+        <div class="edu-major">Banking & Finance</div>
+        <div class="edu-school">Polytechnic College of La Union</div>
+        <div class="edu-year">2012</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-degree">Bachelor of Secondary Education</div>
+        <div class="edu-major">Teacher Education</div>
+        <div class="edu-school">Lyceum of Northern Luzon</div>
+        <div class="edu-year">2022</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="contact-inner">
+    <div class="section-label" style="justify-content:center;">Let's connect</div>
+    <div class="section-title">Ready to support your business</div>
+    <p class="contact-desc">Looking for a reliable, detail-driven VA who knows both admin and finance inside out? I'd love to hear about your needs and how I can help.</p>
+    <div class="contact-details fade-up">
+      <div class="contact-item">
+        <div class="contact-item-label">Email</div>
+        <div class="contact-item-val">marymardirectocastillo@gmail.com</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-label">Phone / WhatsApp</div>
+        <div class="contact-item-val">+63 995 857 6030</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-label">Location</div>
+        <div class="contact-item-val">Rosario, La Union, Philippines</div>
+      </div>
+    </div>
+    <a class="btn-primary" href="mailto:marymardirectocastillo@gmail.com">Send me a message</a>
+    <div class="divider"></div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <span>Marymar D. Castillo</span> · Virtual Assistant · All rights reserved</p>
+</footer>
+
+<script>
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
